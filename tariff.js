@@ -1,6 +1,6 @@
 /* All rates, contact numbers and the fare calculation live in this file.
-   To change a price, edit it here: the calculator, tariff table and trip
-   ideas all update together. Amounts are in rupees.
+   To change a price, edit it here: the calculator and tariff table
+   update straight away. Run "node build.js" to update the other pages. Amounts are in rupees.
    tbc: true marks a filler that Anand has to confirm. The site shows a star beside it. */
 const CONTACT = { whatsapp: "919042535499" };
 const GST_RATE = 0.05;
@@ -62,24 +62,6 @@ const PACKAGES = {
   multi: { name: "Multi-day tour", note: "Planned with you", type: "custom", includedKm: 0, rates: {} },
 };
 
-/* Approximate round-trip km from Coimbatore and suggested days. All to be confirmed. */
-const TRIPS = [
-  { id: "ooty", place: "Ooty", km: 180, days: 1, about: "Tea slopes, the lake and the toy train" },
-  { id: "kotagiri", place: "Kotagiri", km: 140, days: 1, about: "Quiet Nilgiri viewpoints and tea estates" },
-  { id: "kodaikanal", place: "Kodaikanal", km: 350, days: 2, about: "Pine forest and the star-shaped lake" },
-  { id: "kochi", place: "Kochi", km: 380, days: 2, about: "Fort Kochi and the Chinese fishing nets" },
-  { id: "alleppey", place: "Alleppey", km: 490, days: 2, about: "Houseboats on the backwaters" },
-  { id: "varkala", place: "Varkala", km: 720, days: 3, about: "Red cliffs above the Arabian Sea" },
-  { id: "madikeri", place: "Madikeri", km: 600, days: 3, about: "Coorg coffee country and waterfalls" },
-  { id: "tirupati", place: "Tirupati", km: 1000, days: 3, about: "Tirumala Venkateswara temple" },
-  { id: "tiruvannamalai", place: "Tiruvannamalai", km: 600, days: 2, about: "Arunachaleswarar temple and Girivalam" },
-  { id: "pondicherry", place: "Pondicherry", km: 760, days: 3, about: "French streets and the sea promenade" },
-  { id: "rameswaram", place: "Rameswaram", km: 878, days: 3, about: "Ramanathaswamy temple and Pamban bridge" },
-  { id: "srirangam", place: "Srirangam Temple", km: 430, days: 1, about: "Sri Ranganathaswamy temple, Tiruchirappalli" },
-  { id: "madurai", place: "Madurai Meenakshi Amman Temple", km: 430, days: 1, about: "The painted gopurams of the old city" },
-  { id: "wayanad", place: "Wayanad", km: 420, days: 2, about: "Forest, falls and hill roads in Kerala" },
-];
-
 /* Returns null when the fare is on request. */
 function quote({ pkg, vehicle, km, days = 1, hours = 0, gst = true }) {
   const p = PACKAGES[pkg];
@@ -106,4 +88,4 @@ function bestOutstation(vehicle, km, days, gst = true) {
     .sort((a, b) => a.q.total - b.q.total)[0] || null;
 }
 
-if (typeof module !== "undefined") module.exports = { PACKAGES, VEHICLES, TRIPS, quote, bestOutstation };
+if (typeof module !== "undefined") module.exports = { CONTACT, PACKAGES, VEHICLES, quote, bestOutstation };
