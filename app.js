@@ -215,7 +215,7 @@ const FLEET = {
   travellerPremium: ["Such as Force Traveller with pushback seats", "Longer group tours in more comfort"],
 };
 for (const [id, v] of Object.entries(VEHICLES)) {
-  $("fleet-list").append(el("article", { className: "car" }, el("img", { src: `images/${id}.jpg`, alt: "", loading: "lazy" }),
+  $("fleet-list").append(el("article", { className: "car" }, el("img", { src: `images/${id}.jpg`, alt: `Illustration of a ${v.name}`, loading: "lazy" }),
     el("div", { className: "car-t" }, el("h3", { textContent: v.name }), el("span", { className: "plate", textContent: v.seats }),
       el("p", {}, FLEET[id][0], star(), el("br"), FLEET[id][1]))));
 }
